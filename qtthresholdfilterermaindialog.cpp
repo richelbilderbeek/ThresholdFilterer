@@ -80,13 +80,16 @@ void ribi::QtThresholdFiltererMainDialog::on_button_save_clicked()
   const std::string filename {
     QFileDialog::getSaveFileName(0,"Please name the target file").toStdString()
   };
-  if (filename.empty()) return;
+  if (filename.empty() || !m_target) return;
 
   m_target->pixmap()->save(filename.c_str());
 }
 
 void ribi::QtThresholdFiltererMainDialog::on_pixels_valueChanged(int value)
 {
+  //Nothing to filter yet
+  if (!m_source) return;
+
   const int pixel_size { value };
 
   const QPixmap target {
